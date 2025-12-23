@@ -1,0 +1,17 @@
+# Django & Python
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+.DS_Store
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Static/Media (обычно локальные медиа не комитят, если это тестовые файлы)
+media/
+staticfiles/
+static/

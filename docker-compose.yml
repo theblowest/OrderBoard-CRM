@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Сервис Приложения (Django)
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app  # "Зеркало": изменения в коде на ПК сразу видны в контейнере
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env    # Читаем секреты из файла .env
+
+  # Сервис Базы Данных (PostgreSQL)
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Сохраняем данные БД даже при удалении контейнера
+    environment:
+      - POSTGRES_DB=orderboard_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres # Пароль для локального Docker окружения
+
+volumes:
+  postgres_data:
